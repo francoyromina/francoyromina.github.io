@@ -167,6 +167,11 @@ body{font-family:'Jost',sans-serif;font-weight:300;background:#0d0b09;color:#fff
 .upload-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:rgba(212,172,110,0.12);border:1px dashed rgba(212,172,110,0.4);border-radius:10px;font-family:'Jost',sans-serif;font-size:11px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--gold);cursor:pointer;transition:all .3s;margin-bottom:10px;}
 .upload-btn:hover{background:rgba(212,172,110,0.2);border-color:var(--gold);}
 #foto-input{display:none;}
+a.upload-btn{text-decoration:none;}
+.upload-btn.ver{background:rgba(42,157,143,0.15);border:1px solid rgba(42,157,143,0.45);color:#7fd3c7;}
+.album-pasos{display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.6);text-align:left;}
+.album-pasos b{color:var(--gold);font-weight:500;}
+.album-pasos>div>b:first-child{display:inline-flex;width:20px;height:20px;border-radius:50%;border:1px solid rgba(212,172,110,.5);align-items:center;justify-content:center;font-size:11px;margin-right:8px;}
 
 /* lightbox */
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;}
@@ -898,15 +903,14 @@ body.cerrada{overflow:hidden;}
     <div class="section-line reveal delay-2"></div>
     <p class="reveal delay-2" style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:20px;line-height:1.7;font-style:italic;">¡Compartí tus fotos del viaje! Todos pueden ver el álbum del grupo 🌴</p>
 
-    <label class="upload-btn reveal delay-2" for="foto-input">
-      📷 Agregar una foto
-    </label>
-    <input type="file" id="foto-input" accept="image/*" multiple onchange="agregarFotos(event)">
-
-    <div class="album-grid" id="album-grid">
-      <!-- se llenan dinámicamente -->
+    <a class="upload-btn reveal delay-2" href="https://photos.app.goo.gl/x7rhabUP57wJL9po6" target="_blank" rel="noopener">📷 Subir mis fotos y videos</a>
+    <a class="upload-btn ver reveal delay-2" href="https://photos.app.goo.gl/x7rhabUP57wJL9po6" target="_blank" rel="noopener">🌴 Ver el álbum del viaje</a>
+    <div class="album-pasos reveal delay-2">
+      <div><b>1</b> Tocá el botón y se abre el álbum en Google Fotos.</div>
+      <div><b>2</b> Apretá <b>“Agregar fotos”</b> (el ícono de la foto con el +) y elegí las tuyas.</div>
+      <div><b>3</b> ¡Listo! Todos vemos las fotos y videos de todos, en un solo lugar.</div>
     </div>
-    <p style="font-size:11px;color:rgba(255,255,255,0.25);text-align:center;font-style:italic;">* Las fotos se guardan en este dispositivo</p>
+    <p style="font-size:11px;color:rgba(255,255,255,0.3);text-align:center;font-style:italic;margin-top:10px;">Para subir necesitás una cuenta de Google (la del Gmail o tu celu Android). Para mirar, no hace falta nada.</p>
   </div>
 </div>
 
@@ -1018,8 +1022,7 @@ function agregarFotos(e){
         // guardar solo últimas 20 para no saturar localStorage
         if(albumFotos.length>20) albumFotos=albumFotos.slice(-20);
         try{localStorage.setItem('album_fr',JSON.stringify(albumFotos));}catch(err){}
-        renderAlbum();
-      }
+              }
     };
     reader.readAsDataURL(f);
   });
@@ -1027,7 +1030,7 @@ function agregarFotos(e){
 }
 function openLightbox(src){document.getElementById('lb-img').src=src;document.getElementById('lightbox').classList.add('open');}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
-renderAlbum();
+// álbum ahora en Google Fotos
 
 /* ══ MI CUENTA (pagos) ══ */
 const TOTAL_VIAJE=2000,SENA=900;
