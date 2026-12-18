@@ -834,39 +834,6 @@ body.cerrada{overflow:hidden;}
   <p class="dress-note reveal delay-4">✦ El blanco queda reservado para la novia ✦</p>
 </div>
 
-<!-- ══ CUOTAS ══ -->
-<section class="parallax-section reveal">
-  <video class="pbg" autoplay muted loop playsinline preload="metadata"><source src="https://assets.mixkit.co/videos/44499/44499-720.mp4" type="video/mp4"><source src="Yellow_Simple_IU_UX_Design_App__9_.mp4" type="video/mp4"></video>
-  <div class="poverlay"></div>
-  <div class="pcontent">
-    <div class="section-icon-wrap reveal-scale"><img src="icon_coco_sf.png" alt="" class="section-icon"></div>
-    <span class="ornament reveal">✿ ✦ ✿</span>
-    <span class="section-tag reveal">💳 viaje</span>
-    <h2 class="section-title reveal delay-1">Cómo se paga</h2>
-    <div class="section-line reveal delay-2"></div>
-    <div class="pago-info reveal delay-2">
-      <div class="pi-total"><span>el viaje sale</span>USD 2.000</div>
-      <div class="pi-sub">9 días y 10 noches all inclusive · hotel y vuelos</div>
-      <div class="pi-step"><div class="pi-n">1</div><div><b>Seña de USD 900</b>Con la seña quedan reservados el hotel y los vuelos, y se congela el precio.</div></div>
-      <div class="pi-step"><div class="pi-n">2</div><div><b>El resto, USD 1.100, a tu ritmo</b>Lo pagás como quieras y en las veces que quieras, sin cuotas fijas.</div></div>
-      <div class="pi-step"><div class="pi-n">3</div><div><b>Todo pago antes de viajar</b>El saldo tiene que estar completo antes del miércoles 19 de mayo.</div></div>
-    </div>
-    <div class="cuotas-progress reveal delay-2">
-      <div class="cp-label">mi cuenta</div>
-      <div class="cp-bar-wrap"><div class="cp-bar-fill" id="progress-bar" style="width:0%"></div></div>
-      <div class="cp-stats"><span>Pagado: <strong id="total-pagado">USD 0</strong></span><span id="falta">Faltan USD 2.000</span></div>
-      <div class="mc-sena" id="mc-sena">○ Seña pendiente</div>
-      <div class="mc-list" id="mc-list"></div>
-      <div class="mc-add">
-        <div class="cuota-input-wrap"><input class="cuota-input" id="mc-monto" type="number" inputmode="decimal" placeholder="Monto en USD"></div>
-        <input class="cuota-input mc-fecha" id="mc-fecha" type="date">
-        <button class="cuota-check-btn active" type="button" onclick="agregarPago()">+ Agregar</button>
-      </div>
-      <p class="mc-nota">Es para que lleves tu propia cuenta: se guarda solo en tu celular.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ══ CONFIRMACIÓN ══ -->
 <div id="confirmacion" class="has-video">
   <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/40596/40596-720.mp4"></video><div class="sec-ov"></div>
@@ -1100,25 +1067,6 @@ function agregarFotos(e){
 function openLightbox(src){document.getElementById('lb-img').src=src;document.getElementById('lightbox').classList.add('open');}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
 // álbum ahora en Google Fotos
-
-/* ══ MI CUENTA (pagos) ══ */
-const TOTAL_VIAJE=2000,SENA=900;
-let pagos=[];try{pagos=JSON.parse(localStorage.getItem('pagos_fr')||'[]');}catch(e){}
-const usd=n=>'USD '+n.toLocaleString('es-AR');
-function guardarPagos(){try{localStorage.setItem('pagos_fr',JSON.stringify(pagos));}catch(e){}renderPagos();}
-function agregarPago(){const m=parseFloat(document.getElementById('mc-monto').value);if(!(m>0)){alert('Poné el monto que pagaste');return;}
-  pagos.push({m,f:document.getElementById('mc-fecha').value||''});document.getElementById('mc-monto').value='';guardarPagos();}
-function borrarPago(i){pagos.splice(i,1);guardarPagos();}
-function renderPagos(){
-  const tot=pagos.reduce((a,p)=>a+p.m,0);
-  document.getElementById('total-pagado').textContent=usd(tot);
-  document.getElementById('falta').textContent=tot>=TOTAL_VIAJE?'¡Viaje pago! 🎉':'Faltan '+usd(TOTAL_VIAJE-tot);
-  document.getElementById('progress-bar').style.width=Math.min(tot/TOTAL_VIAJE*100,100)+'%';
-  const s=document.getElementById('mc-sena');s.className='mc-sena'+(tot>=SENA?' ok':'');s.textContent=tot>=SENA?'✓ Seña cubierta':'○ Seña pendiente (faltan '+usd(SENA-tot)+')';
-  document.getElementById('mc-list').innerHTML=pagos.map((p,i)=>'<div class="mc-item"><span>'+usd(p.m)+(p.f?'<small>'+p.f.split('-').reverse().join('/')+'</small>':'')+'</span><button type="button" aria-label="Borrar" onclick="borrarPago('+i+')">×</button></div>').join('');
-}
-document.getElementById('mc-fecha').value=new Date().toISOString().slice(0,10);
-renderPagos();
 
 /* ══ MÚSICA ══ */
 /* Para sumar un tema: un .mp3 subido al repo ({file:...}) o un video de YouTube ({yt:'ID del video'}) */
