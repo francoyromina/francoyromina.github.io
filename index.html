@@ -791,7 +791,7 @@ body.cerrada{overflow:hidden;}
       <div class="tl-item reveal delay-2"><div class="tl-hour">Jue 20</div><div class="tl-event">Primer día de playa 🌴</div><div class="tl-desc">Pileta · Playa Bávaro · Primer atardecer juntos</div></div>
       <div class="tl-item reveal delay-2"><div class="tl-hour">Vie 21</div><div class="tl-event">Explorando Punta Cana 🚤</div><div class="tl-desc">Día libre · Excursiones opcionales</div></div>
       <div class="tl-item reveal delay-2"><div class="tl-hour">Sáb 22</div><div class="tl-event">Relax 🤿</div><div class="tl-desc">Snorkel · Deportes acuáticos · Spa</div></div>
-      <div class="tl-item special reveal delay-3"><div class="tl-hour">Dom 23 · ¡La noche! ✨</div><div class="tl-event">Despedida de solteros 🥂🎉</div><div class="tl-desc">Franco y Romina celebran por separado</div></div>
+      <div class="tl-item special reveal delay-3"><div class="tl-hour">Dom 23 · ¡La noche! ✨</div><div class="tl-event">Despedida de solteros 🥂🎉</div><div class="tl-desc">Todos juntos en Coco Bongo 🎶</div></div>
       <div class="tl-item reveal delay-3"><div class="tl-hour">Lun 24 · Previa</div><div class="tl-event">Noche de bienvenida 🍹</div><div class="tl-desc">Nos juntamos todos antes del gran día</div></div>
       <div class="tl-item highlight reveal delay-3"><div class="tl-hour">Mar 25 · 💍 ¡LA BODA!</div><div class="tl-event">Ceremonia al atardecer</div><div class="tl-desc">Ceremonia frente al mar · Cena · Baile toda la noche 🌙</div></div>
       <div class="tl-item reveal delay-4"><div class="tl-hour">Mié 26</div><div class="tl-event">El día después 🌅</div><div class="tl-desc">Brunch · Playa · Tarde libre</div></div>
@@ -1345,7 +1345,7 @@ function enviarBuzon(e){e.preventDefault();const n=document.getElementById('bz-n
   const grid=document.getElementById('cal-grid'),heart=document.getElementById('cal-heart'),info=document.getElementById('cal-info');
   if(!grid)return;
   const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  const plan={19:'¡Nos vamos! ✈️ Salida y check-in',20:'Primer día de playa 🌴',21:'Explorando Punta Cana 🚤',22:'Relax 🤿 Snorkel y spa',23:'Despedida de solteros 🥂',24:'Noche de bienvenida 🍹',25:'💍 ¡La boda! Ceremonia al atardecer',26:'El día después 🌅 Brunch y playa',27:'Despedida del paraíso 🌊',28:'Regreso vía Bogotá 🛫'};
+  const plan={19:'¡Nos vamos! ✈️ Salida y check-in',20:'Primer día de playa 🌴',21:'Explorando Punta Cana 🚤',22:'Relax 🤿 Snorkel y spa',23:'Despedida de solteros en Coco Bongo 🥂',24:'Noche de bienvenida 🍹',25:'💍 ¡La boda! Ceremonia al atardecer',26:'El día después 🌅 Brunch y playa',27:'Despedida del paraíso 🌊',28:'Regreso vía Bogotá 🛫'};
   const first=6; // 1/5/2027 es sábado
   for(let i=0;i<first;i++)grid.appendChild(document.createElement('span'));
   for(let d=1;d<=31;d++){
