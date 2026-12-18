@@ -21,23 +21,23 @@
       "nota": ""
     },
     {
-      "id": "despedida",
-      "dia": "2027-05-23",
-      "hora": "21:00",
-      "titulo": "Despedida de solteros",
-      "lugar": "Coco Bongo · Punta Cana",
-      "tipo": "adultos",
-      "nota": "Franco y Romina celebran juntos 🎉",
-      "confirmar": true
-    },
-    {
       "id": "bienvenida",
-      "dia": "2027-05-24",
+      "dia": "2027-05-20",
       "hora": "20:00",
       "titulo": "Noche de bienvenida",
       "lugar": "A confirmar",
       "tipo": "familia",
       "nota": "Nos juntamos todos antes del gran día",
+      "confirmar": true
+    },
+    {
+      "id": "despedida",
+      "dia": "2027-05-22",
+      "hora": "21:00",
+      "titulo": "Despedida de solteros",
+      "lugar": "Coco Bongo · Punta Cana",
+      "tipo": "adultos",
+      "nota": "Franco y Romina celebran juntos 🎉",
       "confirmar": true
     },
     {
