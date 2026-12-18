@@ -837,67 +837,7 @@ body.cerrada{overflow:hidden;}
   <p class="dress-sub reveal delay-3">Elegante pero fresco, para una celebración frente al mar llena de color.</p>
   <div class="dc-paleta-t reveal delay-3">Paleta de colores</div>
   <div class="swatches dc-sw reveal delay-3"><div class="swatch"><div class="swatch-c" style="background:#d5807e;"></div><span class="swatch-l">Rosa</span></div><div class="swatch"><div class="swatch-c" style="background:#c67445;"></div><span class="swatch-l">Terracota</span></div><div class="swatch"><div class="swatch-c" style="background:#e4b763;"></div><span class="swatch-l">Amarillo</span></div><div class="swatch"><div class="swatch-c" style="background:#79764a;"></div><span class="swatch-l">Oliva</span></div><div class="swatch"><div class="swatch-c" style="background:#c2bc88;"></div><span class="swatch-l">Pistacho</span></div><div class="swatch"><div class="swatch-c" style="background:#9db7b3;"></div><span class="swatch-l">Agua</span></div><div class="swatch"><div class="swatch-c" style="background:#caa1be;"></div><span class="swatch-l">Lila</span></div><div class="swatch"><div class="swatch-c" style="background:#e9b590;"></div><span class="swatch-l">Durazno</span></div></div>
-  <div class="dc-cols reveal delay-3">
-    <div class="dc-col">
-      <div class="dc-quien">Ellas</div>
-      <p class="dc-txt">Vestidos largos o midi, telas fluidas, colores de la paleta o estampados delicados.</p>
-      <img src="dresscode/ellas.jpg" alt="Ejemplos de vestidos largos en colores de la paleta" class="dc-ellas" loading="lazy">
-    </div>
-    <div class="dc-col">
-      <div class="dc-quien">Ellos</div>
-      <p class="dc-txt">Traje claro o de lino, o camisa liviana con pantalón de vestir, en los colores de la paleta.</p>
-      <div class="dc-grid">
-        <img src="dresscode/ellos-lino.jpg" alt="Trajes de lino beige en la playa" loading="lazy">
-        <img src="dresscode/ellos-trajes.jpg" alt="Trajes azul y beige" loading="lazy">
-        <img src="dresscode/ellos-verde.jpg" alt="Camisa verde oliva con pantalón claro" loading="lazy">
-        <img src="dresscode/ellos-rayado.jpg" alt="Camisa de lino con short a rayas" loading="lazy">
-      </div>
-    </div>
-  </div>
   <p class="dress-note reveal delay-4">✦ El blanco queda reservado para la novia ✦</p>
-</div>
-
-<!-- ══ CONFIRMACIÓN ══ -->
-<div id="confirmacion" class="has-video">
-  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/40596/40596-720.mp4"></video><div class="sec-ov"></div>
-  
-  <span class="ornament reveal">❧ ✦ ❧</span>
-  <span class="section-tag reveal">✅ asistencia</span>
-  <h2 class="section-title reveal delay-1">Confirmación</h2>
-  <div class="section-line reveal delay-2"></div>
-  <p class="reveal delay-2" style="font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:22px;line-height:1.6;max-width:360px;margin-left:auto;margin-right:auto;">¡Te esperamos! Confirmá tu presencia para que podamos organizar todo. 🌴</p>
-  <div class="asist-grid reveal delay-2">
-    <button class="asist-btn" id="btn-si" onclick="selAsist('si')">✓ Sí asistiré</button>
-    <button class="asist-btn" id="btn-no" onclick="selAsist('no')">✗ No podré ir</button>
-  </div>
-  <input class="conf-field reveal delay-3" id="conf-nombre" type="text" placeholder="Tu nombre y apellido">
-  <input class="conf-field reveal delay-3" id="conf-cant" type="number" min="1" placeholder="¿Cuántos viajan? (incluyéndote)">
-  <p class="conf-label reveal delay-3">¿Desde dónde salís?</p>
-  <div class="chips origen reveal delay-3" id="chips-origen">
-    <button class="chip" onclick="selOrigen(this)">✈️ Córdoba</button>
-    <button class="chip" onclick="selOrigen(this)">✈️ Buenos Aires</button>
-    <button class="chip" onclick="selOrigen(this)">Otro lugar</button>
-  </div>
-  <textarea class="conf-field reveal delay-3" id="conf-msg" placeholder="Mensaje opcional..."></textarea>
-  <p class="reveal delay-3" style="font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:10px;">¿Tenés alguna restricción alimentaria?</p>
-  <div class="chips dieta reveal delay-3">
-    <button class="chip" onclick="toggleChip(this)">Celíac@</button>
-    <button class="chip" onclick="toggleChip(this)">Vegetarian@</button>
-    <button class="chip" onclick="toggleChip(this)">Hipertensión</button>
-    <button class="chip" onclick="toggleChip(this)">Diabétic@</button>
-    <button class="chip" onclick="toggleChip(this)">Ninguna</button>
-  </div>
-  <p class="conf-nota reveal delay-4">Confirmá <strong style="color:var(--teal2);">cuanto antes</strong> así reservamos vuelos y habitaciones juntos 🙌</p>
-  <div class="wa-btns reveal delay-4">
-    <a class="btn-wa" href="#" onclick="confirmar('franco',event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.062.524 4.004 1.443 5.702L0 24l6.479-1.424A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.372l-.359-.213-3.724.818.836-3.624-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
-      Confirmar a Franco
-    </a>
-    <a class="btn-wa dark" href="#" onclick="confirmar('romina',event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.062.524 4.004 1.443 5.702L0 24l6.479-1.424A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.372l-.359-.213-3.724.818.836-3.624-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
-      Confirmar a Romina
-    </a>
-  </div>
 </div>
 
 <!-- ══ PLAYLIST ══ -->
