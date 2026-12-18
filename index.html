@@ -194,6 +194,42 @@ a.upload-btn{text-decoration:none;}
 .pv-text b{font-weight:600;color:#fff;font-style:normal;}
 .pv-sep{width:60px;height:1px;margin:24px auto;background:linear-gradient(to right,transparent,var(--gold),transparent);}
 .pv-firma{font-family:'Great Vibes','Dancing Script',cursive;font-size:30px;color:var(--rose);margin-top:26px;}
+/* ══ ÁLBUM: polaroids ══ */
+.pola{position:absolute;width:118px;background:#fbf8f2;padding:7px 7px 24px;border-radius:2px;box-shadow:0 8px 22px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));}
+.pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;}
+.pola-wall{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.pola-wall .pola{opacity:.5;animation:polaFlota 9s ease-in-out infinite alternate;}
+@keyframes polaFlota{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-14px) rotate(calc(var(--r) + 4deg))}}
+.pola-ov{background:radial-gradient(ellipse at 50% 45%,rgba(13,11,9,.88) 30%,rgba(13,11,9,.6) 75%,rgba(13,11,9,.75)) !important;}
+.has-video>.pola-wall{position:absolute;}
+.pola-fan{position:relative;width:200px;height:150px;margin:0 auto;}
+.pola-fan .pola{width:96px;padding:6px 6px 20px;left:50%;top:10px;margin-left:-48px;transform-origin:50% 110%;animation:fanIn 1.2s cubic-bezier(.2,.8,.2,1) both;}
+.pola-fan .pola:nth-child(1){--r:-16deg;}
+.pola-fan .pola:nth-child(2){--r:14deg;}
+.pola-fan .pola:nth-child(3){--r:-1deg;}
+@keyframes fanIn{from{transform:rotate(0deg);opacity:0}to{transform:rotate(var(--r));opacity:1}}
+/* ══ ÁLBUM: estilo fotolibro ══ */
+#albumsec{background:radial-gradient(ellipse at 50% 20%,#fbf7f0,#efe6d8 70%,#e6dac7);color:#5b4a3a;}
+#albumsec .alb-bg{position:absolute;inset:0;z-index:0;pointer-events:none;}
+#albumsec .rama{position:absolute;width:90px;opacity:.55;}
+#albumsec .rama.r1{left:-10px;top:30px;transform:rotate(-18deg);}
+#albumsec .rama.r2{right:-10px;bottom:40px;transform:rotate(160deg);}
+#albumsec .section-title{color:#4a3a2c;font-family:'Great Vibes','Dancing Script',cursive;font-weight:400;font-size:46px;}
+#albumsec .section-tag{color:#8a9a78;}
+#albumsec .ornament{color:#a88b5c;opacity:.8;}
+#albumsec p{color:#6b5a48 !important;}
+#albumsec .upload-btn{background:#8a9a78;border:none;color:#fff;box-shadow:0 6px 16px rgba(90,110,70,.25);}
+#albumsec .upload-btn.ver{background:transparent;border:1px solid #a88b5c;color:#7a5f38;box-shadow:none;}
+#albumsec .album-pasos{color:#6b5a48;}
+#albumsec .album-pasos b{color:#7a5f38;}
+#albumsec .album-pasos>div>b:first-child{border-color:#a88b5c;}
+.fotolibro{display:flex;width:min(300px,80vw);margin:0 auto 6px;filter:drop-shadow(0 14px 18px rgba(80,60,40,.28));transform:perspective(700px) rotateX(14deg);}
+.fl-pag{flex:1;background:#fffdf8;padding:10px;display:flex;flex-direction:column;gap:6px;position:relative;}
+.fl-pag.izq{border-radius:4px 0 0 4px;box-shadow:inset -10px 0 14px -8px rgba(0,0,0,.18);}
+.fl-pag.der{border-radius:0 4px 4px 0;box-shadow:inset 10px 0 14px -8px rgba(0,0,0,.18);}
+.fl-pag img{width:100%;aspect-ratio:1;object-fit:cover;display:block;}
+.fl-pag.der img{aspect-ratio:16/10;}
+.fl-pag span{font-family:'Great Vibes','Dancing Script',cursive;font-size:15px;color:#7a5f38;text-align:center;line-height:1.1;}
 /* ══ COUNTDOWN ══ */
 #countdown{background:linear-gradient(135deg,var(--dark),#3a4f50);text-align:center;padding:64px 24px;position:relative;overflow:hidden;}
 #countdown::before,#countdown::after{content:'🌸';position:absolute;font-size:80px;opacity:.06;}
@@ -457,7 +493,7 @@ body.cerrada{overflow:hidden;}
 .sec-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
 .sec-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(13,11,9,0.75),rgba(13,11,9,0.55) 45%,rgba(13,11,9,0.85));}
 .has-video{position:relative;overflow:clip;}
-.has-video>*:not(.sec-video):not(.sec-ov){position:relative;z-index:2;}
+.has-video>*:not(.sec-video):not(.sec-ov):not(.pola-wall){position:relative;z-index:2;}
 
 /* ══ SAVE THE DATE ══ */
 .std{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:22px;width:100%;max-width:360px;animation:fadeUp 1s .75s ease both;}
@@ -930,10 +966,13 @@ body.cerrada{overflow:hidden;}
 </div>
 
 <!-- ══ ÁLBUM COMPARTIDO ══ -->
-<div class="has-video full-plain reveal" style="background:linear-gradient(160deg,#2a2018,#1a2828);">
-  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/4644/4644-720.mp4"></video><div class="sec-ov"></div>
+<div id="albumsec" class="has-video full-plain reveal">
+  <div class="alb-bg" aria-hidden="true"><svg class="rama r1" viewBox="0 0 120 220" aria-hidden="true"><path d="M60 215 C58 160 62 100 70 10" stroke="#8a9a78" stroke-width="2" fill="none"/><ellipse cx="44" cy="200" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 200)"/><ellipse cx="76" cy="181" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 181)"/><ellipse cx="44" cy="162" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 162)"/><ellipse cx="76" cy="143" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 143)"/><ellipse cx="44" cy="124" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 124)"/><ellipse cx="76" cy="105" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 105)"/><ellipse cx="44" cy="86" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 86)"/><ellipse cx="76" cy="67" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 67)"/><ellipse cx="44" cy="48" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 48)"/><ellipse cx="76" cy="29" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 29)"/></svg><svg class="rama r2" viewBox="0 0 120 220" aria-hidden="true"><path d="M60 215 C58 160 62 100 70 10" stroke="#8a9a78" stroke-width="2" fill="none"/><ellipse cx="44" cy="200" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 200)"/><ellipse cx="76" cy="181" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 181)"/><ellipse cx="44" cy="162" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 162)"/><ellipse cx="76" cy="143" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 143)"/><ellipse cx="44" cy="124" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 124)"/><ellipse cx="76" cy="105" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 105)"/><ellipse cx="44" cy="86" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 86)"/><ellipse cx="76" cy="67" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 67)"/><ellipse cx="44" cy="48" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(35 44 48)"/><ellipse cx="76" cy="29" rx="14" ry="6" fill="#a7b592" opacity=".75" transform="rotate(-35 76 29)"/></svg></div>
   <div class="full-inner">
-    <div class="section-icon-wrap reveal-scale"><img src="icon_album_sf.png" alt="" class="section-icon"></div>
+    <div class="section-icon-wrap reveal-scale"><div class="fotolibro" aria-hidden="true">
+      <div class="fl-pag izq"><img src="polas/acuarela.jpg" alt=""><span>Nuestra historia ♡</span></div>
+      <div class="fl-pag der"><img src="polas/pileta-playa.jpg" alt=""><img src="polas/piscina-bavaro.jpg" alt=""><span>Punta Cana 2027</span></div>
+    </div></div>
     <span class="ornament reveal">❧ ✦ ❧</span>
     <span class="section-tag reveal">📸 fotos</span>
     <h2 class="section-title reveal delay-1">Álbum compartido</h2>
