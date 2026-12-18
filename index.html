@@ -1100,7 +1100,8 @@ const SONGS=[
   document.getElementById('mp-title').textContent=SONGS[0].title;
   document.getElementById('mp-artist').textContent=SONGS[0].artist;
 })();
-let current=0,isPlaying=false,fillTimer=null;
+let current=(function(){let n=SONGS.length,ult=-1;try{ult=+localStorage.getItem('fr_ult_tema');}catch(e){}let i=Math.floor(Math.random()*n);if(n>1&&i===ult)i=(i+1+Math.floor(Math.random()*(n-1)))%n;try{localStorage.setItem('fr_ult_tema',i);}catch(e){}return i;})(),isPlaying=false,fillTimer=null;
+document.getElementById('mp-title').textContent=SONGS[current].title;document.getElementById('mp-artist').textContent=SONGS[current].artist;
 /* YouTube */
 let ytPlayer=null,ytReady=false,ytPending=null;
 function loadYT(cb){
@@ -1195,9 +1196,9 @@ loadYT(()=>{if(SONGS[current].yt)ytPlayer.cueVideoById(SONGS[current].yt);});
 function abrirInvitacion(){
   const p=document.getElementById('portada');if(p.classList.contains('fuera'))return;
   p.classList.add('fuera');document.body.classList.remove('cerrada');
-  const s=SONGS[0];
-  if(s.yt&&ytReady){playerVisible=true;document.getElementById('music-player').classList.remove('hidden');current=0;updateUI();ytPlayer.playVideo();}
-  else playSong(0);
+  const s=SONGS[current];
+  if(s.yt&&ytReady){playerVisible=true;document.getElementById('music-player').classList.remove('hidden');updateUI();ytPlayer.playVideo();}
+  else playSong(current);
 }
 
 /* ══ COUNTDOWN ══ */
