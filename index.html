@@ -276,6 +276,17 @@ a.upload-btn{text-decoration:none;}
 
 /* ══ DRESSCODE ══ */
 #dresscode{background:linear-gradient(160deg,#1a1410,#2a3535);text-align:center;padding:64px 24px;position:relative;overflow:hidden;}
+#dresscode .dc-sw{flex-wrap:wrap;justify-content:center;gap:10px 14px;max-width:290px;margin:0 auto 26px;}
+#dresscode .section-line{margin:0 auto 24px;}
+.dc-paleta-t{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin:4px 0 12px;}
+.dc-cols{display:grid;grid-template-columns:1fr;gap:28px;max-width:1000px;margin:0 auto 22px;text-align:left;}
+@media(min-width:760px){.dc-cols{grid-template-columns:1.35fr 1fr;align-items:start;}}
+.dc-quien{font-family:'Great Vibes','Dancing Script',cursive;font-size:44px;color:#e8b7b1;line-height:1;margin-bottom:6px;}
+.dc-txt{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.7);margin-bottom:12px;letter-spacing:.3px;}
+.dc-ellas{width:100%;border-radius:14px;display:block;box-shadow:0 10px 26px rgba(0,0,0,.4);}
+.dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.dc-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:12px;display:block;box-shadow:0 8px 20px rgba(0,0,0,.35);}
+#dresscode{text-align:center;padding:64px 24px;position:relative;overflow:hidden;}
 .dress-main{font-family:'Dancing Script',cursive;font-size:28px;color:white;margin-bottom:8px;}
 .dress-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:28px;line-height:1.7;max-width:320px;margin-left:auto;margin-right:auto;}
 .swatches{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
@@ -822,14 +833,26 @@ body.cerrada{overflow:hidden;}
   <span class="section-tag reveal">👗 vestimenta</span>
   <h2 class="section-title reveal delay-1">Dresscode</h2>
   <div class="section-line reveal delay-2"></div>
-  <div class="dress-main reveal delay-2">Ambientado para la Playa 🌴</div>
-  <p class="dress-sub reveal delay-3">Queremos que estés cómodo/a y disfrutes al máximo. Ropa liviana, colores naturales, ¡vibra caribeña!</p>
-  <div class="swatches reveal delay-3">
-    <div class="swatch"><div class="swatch-c" style="background:#faf8f6;"></div><span class="swatch-l">Blanco*</span></div>
-    <div class="swatch"><div class="swatch-c" style="background:#e8d5c4;"></div><span class="swatch-l">Arena</span></div>
-    <div class="swatch"><div class="swatch-c" style="background:#e8c4c0;"></div><span class="swatch-l">Rosa</span></div>
-    <div class="swatch"><div class="swatch-c" style="background:#b0adb0;"></div><span class="swatch-l">Gris</span></div>
-    <div class="swatch"><div class="swatch-c" style="background:#4a9ea0;"></div><span class="swatch-l">Turquesa</span></div>
+  <div class="dress-main reveal delay-2">Island Formal 🌴</div>
+  <p class="dress-sub reveal delay-3">Elegante pero fresco, para una celebración frente al mar llena de color.</p>
+  <div class="dc-paleta-t reveal delay-3">Paleta de colores</div>
+  <div class="swatches dc-sw reveal delay-3"><div class="swatch"><div class="swatch-c" style="background:#d5807e;"></div><span class="swatch-l">Rosa</span></div><div class="swatch"><div class="swatch-c" style="background:#c67445;"></div><span class="swatch-l">Terracota</span></div><div class="swatch"><div class="swatch-c" style="background:#e4b763;"></div><span class="swatch-l">Amarillo</span></div><div class="swatch"><div class="swatch-c" style="background:#79764a;"></div><span class="swatch-l">Oliva</span></div><div class="swatch"><div class="swatch-c" style="background:#c2bc88;"></div><span class="swatch-l">Pistacho</span></div><div class="swatch"><div class="swatch-c" style="background:#9db7b3;"></div><span class="swatch-l">Agua</span></div><div class="swatch"><div class="swatch-c" style="background:#caa1be;"></div><span class="swatch-l">Lila</span></div><div class="swatch"><div class="swatch-c" style="background:#e9b590;"></div><span class="swatch-l">Durazno</span></div></div>
+  <div class="dc-cols reveal delay-3">
+    <div class="dc-col">
+      <div class="dc-quien">Ellas</div>
+      <p class="dc-txt">Vestidos largos o midi, telas fluidas, colores de la paleta o estampados delicados.</p>
+      <img src="dresscode/ellas.jpg" alt="Ejemplos de vestidos largos en colores de la paleta" class="dc-ellas" loading="lazy">
+    </div>
+    <div class="dc-col">
+      <div class="dc-quien">Ellos</div>
+      <p class="dc-txt">Traje claro o de lino, o camisa liviana con pantalón de vestir, en los colores de la paleta.</p>
+      <div class="dc-grid">
+        <img src="dresscode/ellos-lino.jpg" alt="Trajes de lino beige en la playa" loading="lazy">
+        <img src="dresscode/ellos-trajes.jpg" alt="Trajes azul y beige" loading="lazy">
+        <img src="dresscode/ellos-verde.jpg" alt="Camisa verde oliva con pantalón claro" loading="lazy">
+        <img src="dresscode/ellos-rayado.jpg" alt="Camisa de lino con short a rayas" loading="lazy">
+      </div>
+    </div>
   </div>
   <p class="dress-note reveal delay-4">✦ El blanco queda reservado para la novia ✦</p>
 </div>
