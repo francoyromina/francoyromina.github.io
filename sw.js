@@ -3,11 +3,11 @@
    - La agenda (agenda.json) se busca primero en internet, así siempre está actualizada.
    - Los videos no se guardan (pesan mucho). */
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {} // avisos (OneSignal)
-const CACHE = 'fr-v43';
+const CACHE = 'fr-v44';
 const CORE = [
   './', './index.html', './agenda.json', './manifest.webmanifest',
   './logo_fr.png?v=2505', './hero_acuarela.jpg', './calendario_mayo_2027.jpg', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
-  './icon_anillos_sf.png', './icon_coco_sf.png', './icon_estrella_sf.png', './icon_ramo_sf.png', './icon_tortuga_sf.png', './icon_valija_sf.png', './icon_vestido_sf.png', './icon_guitarra_sf.png'
+  './icon_anillos_sf.png', './icon_coco_sf.png', './icon_estrella_sf.png', './icon_ramo_sf.png', './icon_tortuga_sf.png', './icon_valija_sf.png', './icon_vestido_sf.png', './icon_coco_sf.png'
 ];
 
 self.addEventListener('install', e => {
