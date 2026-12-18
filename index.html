@@ -108,6 +108,12 @@ body{font-family:'Jost',sans-serif;font-weight:300;background:#0d0b09;color:#fff
 .hc-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .3s;}
 .hc-dots span.on{background:var(--gold);width:16px;border-radius:3px;}
 /* ══ HERO ══ */
+#hero .poverlay{background:linear-gradient(to bottom,rgba(13,11,9,0) 35%,rgba(13,11,9,0.55) 58%,rgba(13,11,9,0.92) 75%,#0d0b09);}
+#hero .pt-blur{z-index:0;}
+#hero .pt-vid{z-index:0;top:0;height:auto;width:min(128vw,82vh);-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 70%,transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect;}
+@media (max-aspect-ratio:1/1){#hero .pt-vid{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent);}}
+#hero .pcontent{padding-top:calc(min(128vw,82vh)*0.74) !important;justify-content:flex-start !important;}
+#hero .hero-names,#hero .hero-date,#hero .hero-eyebrow,#hero .hero-sub{text-shadow:0 2px 14px rgba(0,0,0,.6);}
 #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;}
 #hero .pcontent{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:80px;flex:1;justify-content:flex-end;}
 .hero-art{width:min(360px,86vw);height:auto;aspect-ratio:1;display:block;object-fit:cover;margin-bottom:10px;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);animation:fadeUp 1.2s ease both;}
@@ -442,6 +448,7 @@ body.cerrada{overflow:hidden;}
 /* ══ VIDEO DE FONDO EN SECCIONES ══ */
 .sec-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
 .sec-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(13,11,9,0.75),rgba(13,11,9,0.55) 45%,rgba(13,11,9,0.85));}
+.has-video{position:relative;overflow:clip;}
 .has-video>*:not(.sec-video):not(.sec-ov){position:relative;z-index:2;}
 
 /* ══ SAVE THE DATE ══ */
@@ -528,12 +535,11 @@ body.cerrada{overflow:hidden;}
 
 <!-- ══════ HERO ══════ -->
 <section id="hero" class="parallax-section">
-  <video class="pbg" autoplay muted loop playsinline preload="metadata"><source src="https://assets.mixkit.co/videos/51500/51500-720.mp4" type="video/mp4"><source src="Yellow_Simple_IU_UX_Design_App__5_.mp4" type="video/mp4"></video>
+  <img src="hero_acuarela.jpg" alt="" class="pt-blur" aria-hidden="true"><video src="acuarela_full.mp4" poster="hero_acuarela.jpg" autoplay muted loop playsinline preload="auto" aria-label="Franco y Romina con sus perras en la playa" class="pt-vid"></video>
   <div class="poverlay"></div>
   <div class="particles" id="particles"></div>
   <div style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;">
     <div class="pcontent" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:80px;flex:1;justify-content:flex-end;">
-      <video src="acuarela_animada.mp4" poster="hero_acuarela.jpg" autoplay muted loop playsinline preload="auto" aria-label="Franco y Romina con sus perras en la playa" class="hero-art"></video>
       <span class="hero-eyebrow">✦ nos casamos ✦</span>
       <h1 class="hero-names">Franco <span class="amp">&</span> Romina</h1>
       <div class="hero-divider-fancy"><img src="anillos_real.png" alt="" class="hero-anillos"></div>
@@ -631,7 +637,8 @@ body.cerrada{overflow:hidden;}
 </section>
 
 <!-- ══ CÓMO LLEGAMOS ══ -->
-<div class="full-plain reveal" style="background:linear-gradient(160deg,#10201f,#1a1410);">
+<div class="has-video full-plain reveal" style="background:linear-gradient(160deg,#10201f,#1a1410);">
+  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/51500/51500-720.mp4"></video><div class="sec-ov"></div>
   <div class="full-inner">
     
     <span class="ornament reveal">✿ ✦ ✿</span>
@@ -681,7 +688,8 @@ body.cerrada{overflow:hidden;}
 </div>
 
 <!-- ══ AGENDA EN PUNTA CANA ══ -->
-<section id="agenda">
+<section id="agenda" class="has-video">
+  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/51500/51500-720.mp4"></video><div class="sec-ov"></div>
   <div class="full-inner">
     <div class="section-icon-wrap reveal-scale"><img src="icon_tortuga_sf.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">❧ ✦ ❧</span>
@@ -738,7 +746,8 @@ body.cerrada{overflow:hidden;}
 </section>
 
 <!-- ══ ANTES DE VIAJAR ══ -->
-<div class="full-plain reveal" style="background:linear-gradient(160deg,#1a1410,#10201f);">
+<div class="has-video full-plain reveal" style="background:linear-gradient(160deg,#1a1410,#10201f);">
+  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/51500/51500-720.mp4"></video><div class="sec-ov"></div>
   <div class="full-inner">
     <div class="section-icon-wrap reveal-scale"><img src="icon_valija_sf.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">❧ ✦ ❧</span>
@@ -810,7 +819,8 @@ body.cerrada{overflow:hidden;}
 </section>
 
 <!-- ══ CONFIRMACIÓN ══ -->
-<div id="confirmacion">
+<div id="confirmacion" class="has-video">
+  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/51500/51500-720.mp4"></video><div class="sec-ov"></div>
   
   <span class="ornament reveal">❧ ✦ ❧</span>
   <span class="section-tag reveal">✅ asistencia</span>
@@ -852,7 +862,8 @@ body.cerrada{overflow:hidden;}
 </div>
 
 <!-- ══ PLAYLIST ══ -->
-<div class="full-plain reveal" style="background:linear-gradient(160deg,#1a1208,#2a2018);">
+<div class="has-video full-plain reveal" style="background:linear-gradient(160deg,#1a1208,#2a2018);">
+  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/51500/51500-720.mp4"></video><div class="sec-ov"></div>
   <div class="full-inner">
     <div class="section-icon-wrap reveal-scale"><img src="icon_guitarra_sf.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">❧ ✦ ❧</span>
@@ -877,7 +888,8 @@ body.cerrada{overflow:hidden;}
 </div>
 
 <!-- ══ BUZÓN ══ -->
-<div class="full-plain reveal" style="background:linear-gradient(160deg,#2a2018,#1a2828);">
+<div class="has-video full-plain reveal" style="background:linear-gradient(160deg,#2a2018,#1a2828);">
+  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/51500/51500-720.mp4"></video><div class="sec-ov"></div>
   <div class="full-inner">
     
     <span class="ornament reveal">✿ ✦ ✿</span>
@@ -898,7 +910,8 @@ body.cerrada{overflow:hidden;}
 </div>
 
 <!-- ══ ÁLBUM COMPARTIDO ══ -->
-<div class="full-plain reveal" style="background:linear-gradient(160deg,#2a2018,#1a2828);">
+<div class="has-video full-plain reveal" style="background:linear-gradient(160deg,#2a2018,#1a2828);">
+  <video class="sec-video mar" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/51500/51500-720.mp4"></video><div class="sec-ov"></div>
   <div class="full-inner">
     <div class="section-icon-wrap reveal-scale"><img src="icon_album_sf.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">❧ ✦ ❧</span>
@@ -1303,6 +1316,10 @@ function enviarBuzon(e){e.preventDefault();const n=document.getElementById('bz-n
   let pausa=0;['touchstart','pointerdown'].forEach(ev=>t.addEventListener(ev,()=>pausa=Date.now(),{passive:true}));
   setInterval(()=>{if(Date.now()-pausa>8000&&t.getBoundingClientRect().top<innerHeight)hcMove(1);},4500);
 })();
+</script>
+<script>
+(function(){const vs=document.querySelectorAll('video.mar');if(!('IntersectionObserver' in window)){vs.forEach(v=>{v.src=v.dataset.src;v.play().catch(()=>{});});return;}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();}),{rootMargin:'200px 0px'});vs.forEach(v=>io.observe(v));})();
 </script>
 </body>
 </html>
