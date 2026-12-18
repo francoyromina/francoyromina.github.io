@@ -273,6 +273,9 @@ a.upload-btn{text-decoration:none;}
 .pl-sug-i span{color:var(--gold);}
 .pl-sug-i.nueva{animation:sobreCae .8s cubic-bezier(.2,1.4,.4,1) both;border-color:var(--gold);}
 .sobre .sello{top:58%;}
+.pl-track.sugerida .pl-artist{color:rgba(212,172,110,.7);}
+.pl-track.nueva-pista{animation:sobreCae .8s cubic-bezier(.2,1.4,.4,1) both;border:1px solid var(--gold);}
+#playlist-display{max-height:430px;overflow:auto;}
 /* ══ COUNTDOWN ══ */
 #countdown{background:linear-gradient(135deg,var(--dark),#3a4f50);text-align:center;padding:64px 24px;position:relative;overflow:hidden;}
 #countdown::before,#countdown::after{content:'🌸';position:absolute;font-size:80px;opacity:.06;}
@@ -897,8 +900,8 @@ body.cerrada{overflow:hidden;}
     </div>
     <div class="form-card reveal delay-3">
       <h3>¿Qué tema no puede faltar? 🎶</h3>
-      <p class="bz-sub">Sumá tu canción y aparece acá abajo para todos.</p>
-      <input class="form-field" id="pl-cancion" type="text" maxlength="120" placeholder="Artista – Canción" onkeydown="if(event.key==='Enter')sugerirTema()">
+      <p class="bz-sub">Escribí artista y canción, o pegá el link de YouTube, y se suma a la playlist para que todos la escuchen.</p>
+      <input class="form-field" id="pl-cancion" type="text" maxlength="200" placeholder="Artista – Canción, o link de YouTube" onkeydown="if(event.key==='Enter')sugerirTema()">
       <button type="button" class="bz-btn pl-btn" id="pl-btn" onclick="sugerirTema()">🎶 Sumar a la lista</button>
       <p class="bz-estado" id="pl-estado"></p>
       <div class="pl-sug" id="pl-sug"></div>
@@ -1328,12 +1331,21 @@ async function enviarCarta(){
   btn.disabled=false;
 }
 cargarCartas();
-function pintarTemas(lista,nuevo){const w=document.getElementById('pl-sug');if(!w)return;w.innerHTML='';if(!lista.length)return;
-  const t=document.createElement('div');t.className='pl-sug-t';t.textContent='Sugeridas por los invitados ('+lista.length+')';w.appendChild(t);
-  lista.slice().reverse().forEach((x,k)=>{const a=document.createElement('a');a.className='pl-sug-i'+(nuevo&&k===0?' nueva':'');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(x);a.target='_blank';a.rel='noopener';a.innerHTML='<span>♪</span>';a.appendChild(document.createTextNode(x));w.appendChild(a);});}
+function agregarTrack(s){const i=SONGS.length;SONGS.push(s);const list=document.getElementById('playlist-display');if(!list)return;
+  const t=document.createElement('div');t.className='pl-track sugerida';t.dataset.idx=i;t.onclick=()=>playSong(i);
+  t.innerHTML=`<span class="pl-num">${String(i+1).padStart(2,'0')}</span><div class="pl-info"><div class="pl-tname"></div><div class="pl-artist"></div></div><span class="pl-note">▶</span>`;
+  t.querySelector('.pl-tname').textContent=s.title;t.querySelector('.pl-artist').textContent=(s.artist?s.artist+' · ':'')+'sugerida ✨';list.appendChild(t);}
+function pintarTemas(lista,nuevo){
+  let agregados=0;
+  lista.forEach(x=>{if(x.yt&&!SONGS.some(s=>s.yt===x.yt)){agregarTrack({yt:x.yt,title:x.titulo||x.texto,artist:x.artista||'',sug:true});agregados++;}});
+  if(agregados){buildDots();updateUI();if(nuevo){const l=document.querySelectorAll('.pl-track');const u=l[l.length-1];u&&u.classList.add('nueva-pista');}}
+  const w=document.getElementById('pl-sug');if(!w)return;w.innerHTML='';
+  const sinVideo=lista.filter(x=>!x.yt);if(!sinVideo.length)return;
+  const t=document.createElement('div');t.className='pl-sug-t';t.textContent='Pedidas por los invitados';w.appendChild(t);
+  sinVideo.slice().reverse().forEach(x=>{const a=document.createElement('a');a.className='pl-sug-i';a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(x.texto);a.target='_blank';a.rel='noopener';a.innerHTML='<span>♪</span>';a.appendChild(document.createTextNode(x.texto));w.appendChild(a);});}
 async function sugerirTema(){const inp=document.getElementById('pl-cancion'),est=document.getElementById('pl-estado'),btn=document.getElementById('pl-btn');const c=inp.value.trim();
   if(!c){est.textContent='Escribí el artista y la canción 🎵';return;}btn.disabled=true;est.textContent='Sumando…';
-  try{const r=await fetch(BUZON_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'cancion',cancion:c})});const d=await r.json();if(!d.ok)throw 0;inp.value='';est.textContent='¡Listo! Ya está en la lista 🎉';await cargarCartas(false,true);}catch(e){est.textContent='No se pudo sumar. Probá de nuevo en un ratito.';}btn.disabled=false;}
+  try{const r=await fetch(BUZON_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'cancion',cancion:c})});const d=await r.json();if(!d.ok)throw 0;inp.value='';est.textContent=d.yt?'¡Listo! «'+(d.titulo||c)+'» ya está en la playlist para escuchar 🎉':'¡Listo! Quedó anotada en la lista 🎉';await cargarCartas(false,true);}catch(e){est.textContent='No se pudo sumar. Probá de nuevo en un ratito.';}btn.disabled=false;}
 
 /* ══ CALENDARIO INTERACTIVO ══ */
 (function(){
