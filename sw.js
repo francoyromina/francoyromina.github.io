@@ -3,11 +3,11 @@
    - La agenda (agenda.json) se busca primero en internet, así siempre está actualizada.
    - Los videos no se guardan (pesan mucho). */
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {} // avisos (OneSignal)
-const CACHE = 'fr-v45';
+const CACHE = 'fr-v46';
 const CORE = [
   './', './index.html', './agenda.json', './manifest.webmanifest',
   './logo_fr.png?v=2505', './hero_acuarela.jpg', './calendario_mayo_2027.jpg', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
-  './icon_anillos_sf.png?v=45', './icon_coco_sf.png?v=45', './icon_estrella_sf.png?v=45', './icon_ramo_sf.png?v=45', './icon_tortuga_sf.png?v=45', './icon_valija_sf.png?v=45', './icon_vestido_sf.png?v=45', './icon_coco_sf.png?v=45'
+  './icon_anillos_sf.png?v=45', './icon_coco_sf.png?v=45', './icon_estrella_sf.png?v=45', './icon_ramo_sf.png?v=45', './icon_tortuga_sf.png?v=45', './icon_valija_sf.png?v=45', './icon_coco_sf.png?v=45'
 ];
 
 self.addEventListener('install', e => {
